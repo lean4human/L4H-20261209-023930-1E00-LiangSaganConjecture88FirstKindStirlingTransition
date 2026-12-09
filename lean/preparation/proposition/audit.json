@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k = 0 both adjacent-product inequalities hold with equality at every center. For k > 0 all centers n < k give equality, and at center n = k the square is 1 while the adjacent product is 0.",
+      "clause": "cycle-count",
+      "conclusion": "The target uses the unsigned cycle-counting numbers.",
+      "definitions": "Nat.stirlingFirst n k counts permutations of n elements with k disjoint cycles. Inserting the new element either creates a singleton cycle or inserts it after one of the n existing elements, giving the defining recurrence and initial values.",
+      "dependencies": "Mathlib Nat.stirlingFirst and its recurrence, zero and diagonal lemmas at 56a005855ea17e0b0958f73ec801ae140b0a1679. [Pinned declaration](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/Stirling.lean#L50-L97)",
+      "hypotheses": "A fixed point counts as a cycle.",
+      "nonvacuity": "The diagonal count is one for all k.",
+      "quantifiers": "Every natural cycle count k, one integer threshold for that column, and every natural center n ≥ 1.",
+      "scope_and_credit": "Jinting Liang and Bruce E. Sagan posed this claim in arXiv:2408.02782v1 (5 August 2024), §8.2, Conjecture 8.9, p. 33. The same claim is Conjecture 8.8, p. 35, in v2. Both versions report a finite check for 1 ≤ k ≤ n ≤ 100. [First preprint](https://arxiv.org/html/2408.02782v1#S8.Thmthm9) · [Revised preprint](https://arxiv.org/html/2408.02782v2#S8.Thmthm8)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At center n = 1 the left neighbor is index zero, so natural subtraction gives the intended neighbor.",
+      "clause": "threshold-and-centers",
+      "conclusion": "Both phases share the same threshold for each fixed cycle count.",
+      "definitions": "The same integer N is bound outside the universal quantifier on the center.",
+      "dependencies": "Section 1, (1) and (2), and §8.2, Conjecture 8.8.",
+      "hypotheses": "The sequence starts at index zero. Its three-term comparisons start at center one.",
+      "nonvacuity": "For positive k, the center n = k forces Nₖ > k, and for any integer threshold there are arbitrarily large centers in the log-convex range.",
+      "quantifiers": "Every natural cycle count k, one integer threshold for that column, and every natural center n ≥ 1.",
+      "scope_and_credit": "Jinting Liang and Bruce E. Sagan posed this claim in arXiv:2408.02782v1 (5 August 2024), §8.2, Conjecture 8.9, p. 33. The same claim is Conjecture 8.8, p. 35, in v2. Both versions report a finite check for 1 ≤ k ≤ n ≤ 100. [First preprint](https://arxiv.org/html/2408.02782v1#S8.Thmthm9) · [Revised preprint](https://arxiv.org/html/2408.02782v2#S8.Thmthm8)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 both adjacent-product inequalities hold with equality at every center. For k > 0 all centers n < k give equality, and at center n = k the square is 1 while the adjacent product is 0.",
+      "clause": "log-concave-phase",
+      "conclusion": "The adjacent product is at most the square.",
+      "definitions": "Equation (1) is the weak adjacent-product inequality.",
+      "dependencies": "Section 1, (1), and §8.2, Conjecture 8.8.",
+      "hypotheses": "The center is a positive natural number and its integer cast satisfies n < Nₖ for the threshold of the fixed column.",
+      "nonvacuity": "For positive k, the center n = k forces Nₖ > k, and for any integer threshold there are arbitrarily large centers in the log-convex range.",
+      "quantifiers": "Every center in the initial phase for the chosen threshold.",
+      "scope_and_credit": "Jinting Liang and Bruce E. Sagan posed this claim in arXiv:2408.02782v1 (5 August 2024), §8.2, Conjecture 8.9, p. 33. The same claim is Conjecture 8.8, p. 35, in v2. Both versions report a finite check for 1 ≤ k ≤ n ≤ 100. [First preprint](https://arxiv.org/html/2408.02782v1#S8.Thmthm9) · [Revised preprint](https://arxiv.org/html/2408.02782v2#S8.Thmthm8)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When Nₖ is positive the center n = Nₖ belongs to this phase. The case k = 0 is included.",
+      "clause": "log-convex-phase",
+      "conclusion": "The square is at most the adjacent product, including at the threshold.",
+      "definitions": "Equation (2) is the reverse weak adjacent-product inequality.",
+      "dependencies": "Section 1, (2), and §8.2, Conjecture 8.8.",
+      "hypotheses": "The center is a positive natural number and its integer cast satisfies Nₖ ≤ n for the threshold of the fixed column.",
+      "nonvacuity": "For positive k, the center n = k forces Nₖ > k, and for any integer threshold there are arbitrarily large centers in the log-convex range.",
+      "quantifiers": "Every center in the final phase for the chosen threshold.",
+      "scope_and_credit": "Jinting Liang and Bruce E. Sagan posed this claim in arXiv:2408.02782v1 (5 August 2024), §8.2, Conjecture 8.9, p. 33. The same claim is Conjecture 8.8, p. 35, in v2. Both versions report a finite check for 1 ≤ k ≤ n ≤ 100. [First preprint](https://arxiv.org/html/2408.02782v1#S8.Thmthm9) · [Revised preprint](https://arxiv.org/html/2408.02782v2#S8.Thmthm8)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "536b8539f05426d1fee6750e71f0f13c463504adc01c20ab8e6f5d7a7b997935",
+  "repository": "lean4human/L4H-20261209-023930-1E00-LiangSaganConjecture88FirstKindStirlingTransition",
+  "reviewer_operation": "site-review-CqvQLivZjVbo6w64iz5l_2pyvtnxQaVGdQuopGj0nFc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and the bilingual publication match the definitions, quantifiers, and inequalities of Given k, there is an integer Nₖ such that (c(n,k)) for n ≥ 0 is log-concave at centers n < Nₖ and log-convex at centers n ≥ Nₖ. The complete range of the source is preserved and the frozen Lean bytes agree with the submitted Lean input. Jinting Liang and Bruce E. Sagan posed this claim in arXiv:2408.02782v1 (5 August 2024), §8.2, Conjecture 8.9, p. 33. The same claim is Conjecture 8.8, p. 35, in v2. Both versions report a finite check for 1 ≤ k ≤ n ≤ 100. [First preprint](https://arxiv.org/html/2408.02782v1#S8.Thmthm9) · [Revised preprint](https://arxiv.org/html/2408.02782v2#S8.Thmthm8)",
+  "source_digest": "a68312c61d0ef12e347aad85c7f128a38411e6e3172e8d7813fa929acef6c953",
+  "target_id": "proposition"
+}
