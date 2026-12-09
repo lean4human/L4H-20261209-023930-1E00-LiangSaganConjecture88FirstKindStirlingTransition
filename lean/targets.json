@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023930-1E00-LiangSaganConjecture88FirstKindStirlingTransition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $c(n,k)$ be the number of permutations of an $n$-element set with exactly $k$ disjoint cycles. Is it true that for each $k\\in\\mathbb Z_{\\ge0}$ there is an integer $N_k$ such that every integer $n\\ge1$ satisfies\n$$\n\\begin{aligned}\nc(n-1,k)c(n+1,k)&\\le c(n,k)^2 &&\\text{if }n<N_k,\\\\\nc(n,k)^2&\\le c(n-1,k)c(n+1,k) &&\\text{if }n\\ge N_k?\n\\end{aligned}\n$$",
+          "title": "Liang–Sagan Conjecture 8.8 on log-concavity followed by log-convexity of unsigned Stirling numbers of the first kind",
+          "value": "For each fixed cycle count, the conjecture asks whether increasing the permutation size yields a single threshold for the change from log-concavity to log-convexity."
+        },
+        "zh": {
+          "statement": "令 $c(n,k)$ 为 $n$ 元集合上恰有 $k$ 个不交循环的排列数。对每个 $k\\in\\mathbb Z_{\\ge0}$，是否都存在整数 $N_k$，使得每个整数 $n\\ge1$ 满足\n$$\n\\begin{aligned}\nc(n-1,k)c(n+1,k)&\\le c(n,k)^2 &&\\text{当 }n<N_k,\\\\\nc(n,k)^2&\\le c(n-1,k)c(n+1,k) &&\\text{当 }n\\ge N_k?\n\\end{aligned}\n$$",
+          "title": "Liang–Sagan 猜想 8.8：无符号第一类斯特林数先对数凹后对数凸",
+          "value": "对每个固定循环数，猜想断言随排列大小增长，存在一个使相邻三项不等式由对数凹转为对数凸的阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jinting Liang",
+          "Bruce E. Sagan"
+        ],
+        "locator": "arXiv:2408.02782v2, §8.2, Conjecture 8.8 (printed p. 35), with the center conventions of §1, (1) and (2) (printed pp. 1–2).",
+        "path": "README.md",
+        "prior_credit": "Liang and Sagan state the conjecture and report a finite check for $1\\le k\\le n\\le100$.",
+        "revision": "30632ff7be0aff3a8f814bf9a3bbe92c17ef0061",
+        "sha256": "a68312c61d0ef12e347aad85c7f128a38411e6e3172e8d7813fa929acef6c953"
+      },
+      "state": "preparing",
+      "target_digest": "876c249382ef50122bbfc809b47c7745a017eff891711d22824798e8a55314ab"
+    }
+  }
 }
