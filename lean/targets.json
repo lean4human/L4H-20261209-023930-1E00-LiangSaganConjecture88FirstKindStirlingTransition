@@ -24,6 +24,30 @@
           "value": "对每个固定循环数，猜想断言随排列大小增长，存在一个使相邻三项不等式由对数凹转为对数凸的阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "For k = 0 both adjacent-product inequalities hold with equality at every center. For k > 0 all centers n < k give equality, and at center n = k the square is 1 while the adjacent product is 0.",
+        "correspondence": {
+          "conclusion": "Log-concavity before the threshold and log-convexity from the threshold onward.",
+          "correspondence": "The two implications give the pointwise inequalities in Section 1, (1) and (2), on the corresponding index ranges. The integer cast preserves the threshold comparisons and n − 1 is exact on the center domain.",
+          "definitions": "Nat.stirlingFirst n k counts permutations of n elements with k disjoint cycles. Inserting the new element either creates a singleton cycle or inserts it after one of the n existing elements, giving the defining recurrence and initial values.",
+          "hypotheses": "Natural cycle count and positive natural centers, with the phase determined by comparison to the integer threshold.",
+          "reviewer": "site-review-CqvQLivZjVbo6w64iz5l_2pyvtnxQaVGdQuopGj0nFc",
+          "scope": "Conjecture 8.8 in v2 corresponds to Conjecture 8.9 in v1. The ordered pinnacle questions and Stieltjes moment question concern other permutation statistics.",
+          "source_statement": "Given k, there is an integer Nₖ such that (c(n,k)) for n ≥ 0 is log-concave at centers n < Nₖ and log-convex at centers n ≥ Nₖ. [Conjecture 8.8](https://arxiv.org/html/2408.02782v2#S8.Thmthm8)"
+        },
+        "dependencies": "Mathlib Nat.stirlingFirst and its recurrence, zero and diagonal lemmas at 56a005855ea17e0b0958f73ec801ae140b0a1679. [Pinned declaration](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/Stirling.lean#L50-L97)",
+        "domains": "Every natural cycle count k, one integer threshold for that column, and every natural center n ≥ 1.",
+        "evidence": {
+          "audit_sha256": "7696abad94d4e4c6b510ee9724fb2b68e688fbe1e2f562c0f4aec3cd508e0d67",
+          "owner_pull_request": 1,
+          "proposal_sha256": "536b8539f05426d1fee6750e71f0f13c463504adc01c20ab8e6f5d7a7b997935"
+        },
+        "nonvacuity": "For positive k, the center n = k forces Nₖ > k, and for any integer threshold there are arbitrarily large centers in the log-convex range.",
+        "preparer": "site-publication-30632ff7be0aff3a8f814bf9a3bbe92c17ef0061",
+        "reviewer": "site-review-CqvQLivZjVbo6w64iz5l_2pyvtnxQaVGdQuopGj0nFc",
+        "source_sha256": "a68312c61d0ef12e347aad85c7f128a38411e6e3172e8d7813fa929acef6c953",
+        "target_digest": "876c249382ef50122bbfc809b47c7745a017eff891711d22824798e8a55314ab"
+      },
       "source": {
         "authors": [
           "Jinting Liang",
@@ -35,7 +59,7 @@
         "revision": "30632ff7be0aff3a8f814bf9a3bbe92c17ef0061",
         "sha256": "a68312c61d0ef12e347aad85c7f128a38411e6e3172e8d7813fa929acef6c953"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "876c249382ef50122bbfc809b47c7745a017eff891711d22824798e8a55314ab"
     }
   }

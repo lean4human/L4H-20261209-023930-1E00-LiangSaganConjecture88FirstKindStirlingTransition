@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $c(n,k)$ be the number of permutations of an $n$-element set with exactly $k$ disjoint cycles.",
+      "id": "cycle-count",
+      "lean_fragment": "Nat.stirlingFirst n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for each $k\\in\\mathbb Z_{\\ge0}$ there is an integer $N_k$ such that every integer $n\\ge1$ satisfies",
+      "id": "threshold-and-centers",
+      "lean_fragment": "∀ k : ℕ, ∃ N : Int, ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c(n-1,k)c(n+1,k)&\\le c(n,k)^2 &&\\text{if }n<N_k,\\\\",
+      "id": "log-concave-phase",
+      "lean_fragment": "((n : Int) < N →\n      Nat.stirlingFirst (n - 1) k * Nat.stirlingFirst (n + 1) k ≤ Nat.stirlingFirst n k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c(n,k)^2&\\le c(n-1,k)c(n+1,k) &&\\text{if }n\\ge N_k?",
+      "id": "log-convex-phase",
+      "lean_fragment": "(N ≤ (n : Int) →\n      Nat.stirlingFirst n k ^ 2 ≤ Nat.stirlingFirst (n - 1) k * Nat.stirlingFirst (n + 1) k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-30632ff7be0aff3a8f814bf9a3bbe92c17ef0061",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes both weak inequalities at all positive centers with a shared integer threshold for each fixed cycle count.",
+      "credit": "Jinting Liang and Bruce E. Sagan posed this claim in arXiv:2408.02782v1 (5 August 2024), §8.2, Conjecture 8.9, p. 33. The same claim is Conjecture 8.8, p. 35, in v2. Both versions report a finite check for 1 ≤ k ≤ n ≤ 100. [First preprint](https://arxiv.org/html/2408.02782v1#S8.Thmthm9) · [Revised preprint](https://arxiv.org/html/2408.02782v2#S8.Thmthm8)",
+      "motivation": "The conjecture asks how the local curvature of each unsigned first-kind Stirling column changes with permutation size.",
+      "statement": "Let $c(n,k)$ be the number of permutations of an $n$-element set with exactly $k$ disjoint cycles. Is it true that for each $k\\in\\mathbb Z_{\\ge0}$ there is an integer $N_k$ such that every integer $n\\ge1$ satisfies\n$$\n\\begin{aligned}\nc(n-1,k)c(n+1,k)&\\le c(n,k)^2 &&\\text{if }n<N_k,\\\\\nc(n,k)^2&\\le c(n-1,k)c(n+1,k) &&\\text{if }n\\ge N_k?\n\\end{aligned}\n$$",
+      "title": "Liang–Sagan Conjecture 8.8 on log-concavity followed by log-convexity of unsigned Stirling numbers of the first kind"
+    },
+    "zh": {
+      "contribution": "冻结命题为每列保留同一个整数阈值，并在所有正中心上陈述两条弱不等式。",
+      "credit": "Jinting Liang 和 Bruce E. Sagan 在 2024 年首版第 8.2 节第 33 页提出猜想 8.9，2026 年修订版第 35 页编号为猜想 8.8。两版均报告了 1 ≤ k ≤ n ≤ 100 的计算核验。[首版](https://arxiv.org/html/2408.02782v1#S8.Thmthm9) · [修订版](https://arxiv.org/html/2408.02782v2#S8.Thmthm8)",
+      "motivation": "固定排列的循环数，考察排列大小增长时，第一类斯特林数的相邻三项不等式如何变化。",
+      "statement": "令 $c(n,k)$ 为 $n$ 元集合上恰有 $k$ 个不交循环的排列数。对每个 $k\\in\\mathbb Z_{\\ge0}$，是否都存在整数 $N_k$，使得每个整数 $n\\ge1$ 满足\n$$\n\\begin{aligned}\nc(n-1,k)c(n+1,k)&\\le c(n,k)^2 &&\\text{当 }n<N_k,\\\\\nc(n,k)^2&\\le c(n-1,k)c(n+1,k) &&\\text{当 }n\\ge N_k?\n\\end{aligned}\n$$",
+      "title": "Liang–Sagan 猜想 8.8：无符号第一类斯特林数先对数凹后对数凸"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023930-1E00-LiangSaganConjecture88FirstKindStirlingTransition",
+  "review_scope": {
+    "boundary_cases": "For k = 0 both adjacent-product inequalities hold with equality at every center. For k > 0 all centers n < k give equality, and at center n = k the square is 1 while the adjacent product is 0.",
+    "correspondence": {
+      "conclusion": "Log-concavity before the threshold and log-convexity from the threshold onward.",
+      "correspondence": "The two implications give the pointwise inequalities in Section 1, (1) and (2), on the corresponding index ranges. The integer cast preserves the threshold comparisons and n − 1 is exact on the center domain.",
+      "definitions": "Nat.stirlingFirst n k counts permutations of n elements with k disjoint cycles. Inserting the new element either creates a singleton cycle or inserts it after one of the n existing elements, giving the defining recurrence and initial values.",
+      "hypotheses": "Natural cycle count and positive natural centers, with the phase determined by comparison to the integer threshold.",
+      "reviewer": "site-review-CqvQLivZjVbo6w64iz5l_2pyvtnxQaVGdQuopGj0nFc",
+      "scope": "Conjecture 8.8 in v2 corresponds to Conjecture 8.9 in v1. The ordered pinnacle questions and Stieltjes moment question concern other permutation statistics.",
+      "source_statement": "Given k, there is an integer Nₖ such that (c(n,k)) for n ≥ 0 is log-concave at centers n < Nₖ and log-convex at centers n ≥ Nₖ. [Conjecture 8.8](https://arxiv.org/html/2408.02782v2#S8.Thmthm8)"
+    },
+    "dependencies": "Mathlib Nat.stirlingFirst and its recurrence, zero and diagonal lemmas at 56a005855ea17e0b0958f73ec801ae140b0a1679. [Pinned declaration](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/Stirling.lean#L50-L97)",
+    "domains": "Every natural cycle count k, one integer threshold for that column, and every natural center n ≥ 1.",
+    "nonvacuity": "For positive k, the center n = k forces Nₖ > k, and for any integer threshold there are arbitrarily large centers in the log-convex range.",
+    "preparer": "site-publication-30632ff7be0aff3a8f814bf9a3bbe92c17ef0061",
+    "reviewer": "site-review-CqvQLivZjVbo6w64iz5l_2pyvtnxQaVGdQuopGj0nFc",
+    "source_sha256": "a68312c61d0ef12e347aad85c7f128a38411e6e3172e8d7813fa929acef6c953",
+    "target_digest": "876c249382ef50122bbfc809b47c7745a017eff891711d22824798e8a55314ab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jinting Liang",
+      "Bruce E. Sagan"
+    ],
+    "locator": "arXiv:2408.02782v2, §8.2, Conjecture 8.8 (printed p. 35), with the center conventions of §1, (1) and (2) (printed pp. 1–2).",
+    "path": "README.md",
+    "prior_credit": "Liang and Sagan state the conjecture and report a finite check for $1\\le k\\le n\\le100$.",
+    "revision": "30632ff7be0aff3a8f814bf9a3bbe92c17ef0061",
+    "sha256": "a68312c61d0ef12e347aad85c7f128a38411e6e3172e8d7813fa929acef6c953"
+  },
+  "source_digest": "a68312c61d0ef12e347aad85c7f128a38411e6e3172e8d7813fa929acef6c953",
+  "sources": {
+    "README.md": {
+      "sha256": "a68312c61d0ef12e347aad85c7f128a38411e6e3172e8d7813fa929acef6c953"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Stirling\n\n/-- Liang–Sagan Conjecture 8.8, with center indices starting at one. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ N : Int, ∀ n : ℕ, 1 ≤ n →\n    ((n : Int) < N →\n      Nat.stirlingFirst (n - 1) k * Nat.stirlingFirst (n + 1) k ≤ Nat.stirlingFirst n k ^ 2) ∧\n    (N ≤ (n : Int) →\n      Nat.stirlingFirst n k ^ 2 ≤ Nat.stirlingFirst (n - 1) k * Nat.stirlingFirst (n + 1) k)\n",
+    "state": "preparing",
+    "target_digest": "876c249382ef50122bbfc809b47c7745a017eff891711d22824798e8a55314ab"
+  },
+  "target_id": "proposition"
+}
